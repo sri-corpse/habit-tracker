@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Momentum - Habit Tracker</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/modal.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/analytics.css">
+<link rel="stylesheet" href="css/settings.css">
+
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- ==========================
+             SIDEBAR
+        =========================== -->
+
+        <aside class="sidebar">
+
+            <div>
+
+                <div class="logo">
+
+                    <div class="logo-icon">
+                        M
+                    </div>
+
+                    <div>
+
+                        <h1>Momentum</h1>
+
+                        <span>Build Momentum Daily</span>
+
+                    </div>
+
+                </div>
+
+                <nav>
+
+    <button
+        id="dashboardNav"
+        class="nav-button active">
+
+        📊 Dashboard
+
+    </button>
+
+    <button
+        id="analyticsNav"
+        class="nav-button">
+
+        📈 Analytics
+
+    </button>
+
+    <button
+        id="settingsNav"
+        class="nav-button">
+
+        ⚙ Settings
+
+    </button>
+
+</nav>
+
+            </div>
+
+            <footer>
+
+                Version 2.0
+
+            </footer>
+
+        </aside>
+
+        <!-- ==========================
+             MAIN
+        =========================== -->
+
+        <main>
+
+            <!-- Header -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h2 id="monthTitle">
+
+                        Loading...
+
+                    </h2>
+
+                    <p id="motivationText">
+
+                        Build your momentum.
+
+                    </p>
+
+                </div>
+
+                <div class="header-actions">
+
+                    <button id="prevMonthBtn">
+
+                        ←
+
+                    </button>
+
+                    <button id="todayBtn">
+
+                        Today
+
+                    </button>
+
+                    <button id="nextMonthBtn">
+
+                        →
+
+                    </button>
+
+                    <button id="themeBtn">
+
+                        🌙
+
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- ==========================
+     DASHBOARD PAGE
+========================== -->
+
+<section id="dashboardPage">
+
+    <!-- Dashboard -->
+
+    <section class="dashboard">
+
+        <div class="dashboard-card">
+            <h4>Overall</h4>
+            <h2 id="overallCompletion">0%</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h4>Today's Progress</h4>
+            <h2 id="todayProgress">0 / 0</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h4>Current Streak</h4>
+            <h2 id="currentStreak">0</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h4>Best Streak</h4>
+            <h2 id="bestStreak">0</h2>
+        </div>
+
+    </section>
+
+    <!-- Toolbar -->
+
+    <section class="toolbar">
+
+        <div>
+
+            <button id="addHabitBtn">
+
+                + Add Habit
+
+            </button>
+
+        </div>
+
+        <div>
+
+            <button id="exportBtn">
+
+                Export
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Habit Table -->
+
+    <section class="table-wrapper">
+
+        <div id="habitTable"></div>
+
+    </section>
+
+</section>
+
+<!-- ==========================
+     ANALYTICS PAGE
+========================== -->
+
+<section id="analyticsPage" class="hidden">
+
+    <div class="analytics-page">
+
+        <h1>📈 Analytics</h1>
+
+        <p class="analytics-subtitle">
+            Your monthly habit insights.
+        </p>
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+
+    <h3>Overall Completion</h3>
+
+
+    <div class="circle-chart">
+
+        <svg width="140" height="140">
+
+            <circle
+                class="circle-bg"
+                cx="70"
+                cy="70"
+                r="55">
+            </circle>
+
+
+            <circle
+                id="completionCircle"
+                class="circle-progress"
+                cx="70"
+                cy="70"
+                r="55">
+            </circle>
+
+
+        </svg>
+
+
+        <div class="circle-text">
+
+            <span id="analyticsCompletion">
+                0%
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+            <div class="analytics-card">
+
+                <h3>Total Habits</h3>
+
+                <h2 id="analyticsHabits">0</h2>
+
+            </div>
+
+            <div class="analytics-card">
+
+                <h3>Total Completed</h3>
+
+                <h2 id="analyticsCompleted">0</h2>
+
+            </div>
+
+            <div class="analytics-card">
+
+                <h3>Best Habit</h3>
+
+                <h2 id="analyticsBest">-</h2>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================
+     HABIT PROGRESS
+========================== -->
+
+<!-- ==========================
+     HABIT RINGS
+========================== -->
+
+<div class="analytics-ranking">
+
+    <h2>
+        Habit Progress
+    </h2>
+
+
+    <div class="multi-ring-container">
+
+
+        <svg 
+            id="habitRings"
+            width="300"
+            height="300">
+
+
+        </svg>
+
+
+        <div class="ring-center">
+
+
+            <strong id="ringOverall">
+
+                0%
+
+            </strong>
+
+
+            <span>
+
+                Overall
+
+            </span>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <div 
+        id="habitLegend"
+        class="habit-legend">
+
+
+    </div>
+
+
+</div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     SETTINGS PAGE
+========================== -->
+
+<section id="settingsPage" class="hidden">
+
+    <div class="settings-page">
+
+        <h1>⚙ Settings</h1>
+
+        <p class="settings-subtitle">
+            Customize your Momentum experience.
+        </p>
+
+
+        <!-- Appearance -->
+
+        <div class="settings-card">
+
+            <h2>
+                Appearance
+            </h2>
+
+
+            <div class="setting-row">
+
+                <div>
+
+                    <h3>
+                        Dark Mode
+                    </h3>
+
+                    <p>
+                        Switch between dark and light themes.
+                    </p>
+
+                </div>
+
+
+                <button 
+                    id="themeToggle"
+                    class="theme-toggle">
+
+                    🌙 Dark
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- Theme -->
+
+        <div class="settings-card">
+
+
+            <h2>
+                Theme
+            </h2>
+
+
+            <div class="theme-preview">
+
+
+                <div class="theme-color">
+
+                    🟣
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Purple Theme
+                    </h3>
+
+                    <p>
+                        Momentum default theme.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- Data -->
+
+        <div class="settings-card">
+
+
+            <h2>
+                Data
+            </h2>
+
+
+            <button 
+                class="settings-button"
+                id="settingsExport">
+
+                Export Backup
+
+            </button>
+
+
+            <button 
+                class="settings-button danger"
+                id="clearData">
+
+                Clear All Data
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+       
+
+    <!-- ==========================
+         MODAL
+    =========================== -->
+
+    <div id="habitModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2>
+
+                Habit
+
+            </h2>
+
+            <input
+                id="habitName"
+                type="text"
+                placeholder="Habit Name">
+
+            <input
+                id="habitIcon"
+                type="text"
+                maxlength="2"
+                placeholder="📖">
+
+            <div class="modal-buttons">
+
+                <button id="cancelHabit">
+
+                    Cancel
+
+                </button>
+
+                <button id="saveHabit">
+
+                    Save
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Toast -->
+
+    <div id="toastContainer"></div>
+
+  
+<!-- ==========================
+     JavaScript
+========================== -->
+
+
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+
+<script src="js/theme.js"></script>
+
+
+<script src="js/table/header.js"></script>
+<script src="js/table/rows.js"></script>
+<script src="js/table/table.js"></script>
+
+
+<script src="js/dashboard.js"></script>
+
+<script src="js/analytics.js"></script>
+
+<script src="js/toast.js"></script>
+
+<script src="js/app.js"></script>
+
+
+</body>
+
+</html>

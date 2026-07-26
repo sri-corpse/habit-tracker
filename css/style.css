@@ -1,0 +1,320 @@
+/* ===========================================================
+   MOMENTUM v2
+   Global Styles
+=========================================================== */
+
+/* Import CSS Modules */
+
+@import url("layout.css");
+@import url("dashboard.css");
+@import url("table.css");
+@import url("components.css");
+@import url("modal.css");
+@import url("animations.css");
+
+
+/* ===========================================================
+   PURPLE THEME
+=========================================================== */
+
+:root{
+
+    --bg:#0B0716;
+
+    --surface:#151125;
+
+    --surface-light:#211A39;
+
+    --primary:#8B5CF6;
+
+    --primary-hover:#A78BFA;
+
+    --danger:#EF4444;
+
+    --warning:#F59E0B;
+
+    --success:#22C55E;
+
+    --text:#F8FAFC;
+
+    --text-muted:#B8B5D4;
+
+    --border:#30264F;
+
+    --shadow:
+        0 18px 45px rgba(0,0,0,.45);
+
+    --glow:
+        0 0 30px rgba(139,92,246,.25);
+
+    --radius:18px;
+
+    --transition:.25s ease;
+
+    --sidebar-width:260px;
+
+}
+
+
+/* ===========================================================
+   RESET
+=========================================================== */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+
+body{
+
+    font-family:"Inter",sans-serif;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    overflow-x:hidden;
+
+    overflow-y:auto;
+
+    min-height:100vh;
+
+}
+
+
+/* ===========================================================
+   APP
+=========================================================== */
+
+#app{
+
+    display:grid;
+
+    grid-template-columns:
+        var(--sidebar-width)
+        1fr;
+
+    /* CHANGED */
+    min-height:100vh;
+
+}
+
+
+/* ===========================================================
+   LINKS
+=========================================================== */
+
+a{
+
+    color:inherit;
+
+    text-decoration:none;
+
+}
+
+
+/* ===========================================================
+   BUTTON RESET
+=========================================================== */
+
+button{
+
+    font-family:inherit;
+
+}
+
+
+/* ===========================================================
+   INPUT RESET
+=========================================================== */
+
+input{
+
+    font-family:inherit;
+
+    outline:none;
+
+}
+
+
+/* ===========================================================
+   SCROLLBAR
+=========================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+    height:10px;
+
+}
+
+
+::-webkit-scrollbar-track{
+
+    background:#111827;
+
+}
+
+
+::-webkit-scrollbar-thumb{
+
+    background:#374151;
+
+    border-radius:999px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#4b5563;
+
+}
+
+
+/* ===========================================================
+   UTILITIES
+=========================================================== */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+.text-center{
+
+    text-align:center;
+
+}
+
+
+.flex{
+
+    display:flex;
+
+}
+
+
+.align-center{
+
+    align-items:center;
+
+}
+
+
+.justify-between{
+
+    justify-content:space-between;
+
+}
+
+
+.mt-1{
+
+    margin-top:8px;
+
+}
+
+
+.mt-2{
+
+    margin-top:16px;
+
+}
+
+
+.mt-3{
+
+    margin-top:24px;
+
+}
+
+
+.shadow{
+
+    box-shadow:var(--shadow);
+
+}
+
+
+.rounded{
+
+    border-radius:var(--radius);
+
+}
+
+/* ===========================================================
+   LIGHT MODE THEME
+=========================================================== */
+
+
+body.light-mode{
+
+
+    --bg:#F8FAFC;
+
+    --surface:#FFFFFF;
+
+    --surface-light:#F1F5F9;
+
+
+    --primary:#7C3AED;
+
+    --primary-hover:#6D28D9;
+
+
+    --text:#111827;
+
+    --text-muted:#64748B;
+
+
+    --border:#E2E8F0;
+
+
+    --shadow:
+        0 12px 35px rgba(0,0,0,.12);
+
+
+    --glow:
+        0 0 25px rgba(124,58,237,.20);
+
+
+}
+
+
+
+/* Scrollbar */
+
+body.light-mode::-webkit-scrollbar-track{
+
+    background:#E5E7EB;
+
+}
+
+
+body.light-mode::-webkit-scrollbar-thumb{
+
+    background:#CBD5E1;
+
+}
+
+
+body.light-mode::-webkit-scrollbar-thumb:hover{
+
+    background:#94A3B8;
+
+}
